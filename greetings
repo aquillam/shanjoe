@@ -1,0 +1,27 @@
+from datetime import datetime
+
+# Colab runs on servers set to UTC, so we ask for a specific time zone.
+# Change this to your own time zone if needed.
+TIMEZONE = "America/Detroit"
+
+try:
+    from zoneinfo import ZoneInfo
+    now = datetime.now(ZoneInfo(TIMEZONE))
+except Exception:
+    # If the time zone isn't available (e.g., some Windows setups),
+    # fall back to the computer's own clock.
+    now = datetime.now()
+
+name = input("What is your name? ").strip()
+
+hour = now.hour
+if 5 <= hour < 12:
+    greeting = "Good morning"
+elif 12 <= hour < 17:
+    greeting = "Good afternoon"
+elif 17 <= hour < 21:
+    greeting = "Good evening"
+else:
+    greeting = "Hello, night owl"
+
+print(f"{greeting}, {name}!")
